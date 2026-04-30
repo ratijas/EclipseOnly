@@ -1,5 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- Thunderstore Properties -->
+    <PropertyGroup>
+        <Author>stormytuna</Author>
+        <Description>Eclipse Only does what it says on the tin, it makes it so every planet is Eclipsed constantly</Description>
+        <ProjectUrl>https://github.com/stormytuna/EclipseOnly</ProjectUrl>
+    </PropertyGroup>
+
     <!-- BepInEx Properties -->
     <PropertyGroup>
         <AssemblyName>EclipseOnly</AssemblyName>
@@ -59,6 +66,29 @@
             <!-- BepInEx Properties -->
             <BepInExPluginVersion>$(PlainVersion)</BepInExPluginVersion>
         </PropertyGroup>
+    </Target>
+
+    <Target Name="AddManifestFile" DependsOnTargets="SetPluginVersion" BeforeTargets="AddGeneratedFile"
+        Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)manifest.json">
+        <PropertyGroup>
+            <ManifestGeneratedText><![CDATA[
+{
+    "name": "$(Product)",
+    "version_number": "$(PlainVersion)",
+    "author": "$(Author)",
+    "description": "$(Description)",
+    "website_url": "$(ProjectUrl)",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2305"
+    ]
+}
+            ]]></ManifestGeneratedText>
+        </PropertyGroup>
+
+        <WriteLinesToFile
+            Lines="$(ManifestGeneratedText)" File="$(IntermediateOutputPath)manifest.json"
+            WriteOnlyWhenDifferent="true" Overwrite="true"
+        />
     </Target>
 
 </Project>

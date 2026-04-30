@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <!-- Copy this file to EclipseOnly.csproj.user and uncomment some paths below -->
+    <ItemGroup>
+        <!-- Replace just modpack profile name or the whole path. Supports multiple paths for easier multiplayer testing. -->
+
+        <!-- On Windows: -->
+        <!-- <ModInstallDirs Include="$(USERPROFILE)\AppData\Roaming\com.kesomannen.gale\lethal-company\profiles\Dev-EclipseOnly\BepInEx\plugins\$(Author)-$(Product)\" /> -->
+
+        <!-- On Linux: -->
+        <!-- <ModInstallDirs Include="$(USERPROFILE)/.config/com.kesomannen.gale/lethal-company/profiles/Dev-EclipseOnly/BepInEx/plugins/$(Author)-$(Product)/" /> -->
+    </ItemGroup>
+</Project>

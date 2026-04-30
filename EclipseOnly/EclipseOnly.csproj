@@ -127,4 +127,21 @@
         />
     </Target>
 
+    <!--
+    Usage:
+        Set ModInstallDirs group in *.csproj.user file.
+        Run either
+            > dotnet build -c Debug
+            > dotnet build -c Release
+    -->
+    <Target Name="Install" DependsOnTargets="PackThunderstore" AfterTargets="PackThunderstore">
+        <Message Importance="high" Text="Installing $(Configuration) → %(ModInstallDirs.Identity)" />
+        <RemoveDir Directories="@(ModInstallDirs)" />
+        <Unzip
+            SourceFiles="$(ZipBundlePath)"
+            DestinationFolder="%(ModInstallDirs.Identity)"
+            OverwriteReadOnlyFiles="true"
+        />
+    </Target>
+
 </Project>

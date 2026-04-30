@@ -144,4 +144,35 @@
         />
     </Target>
 
+    <Target Name="EnsureIsTagged" BeforeTargets="PublishThunderstore">
+        <!-- Check configuration -->
+        <Error Condition="'$(Configuration)' != 'Release'" Text="Publish only works in Release configuration" />
+
+        <!-- Check that current commit is tagged -->
+        <Exec Command="git describe --tags --exact-match" 
+            IgnoreExitCode="true" 
+            StandardOutputImportance="low" 
+            ConsoleToMSBuild="true">
+            <Output TaskParameter="ExitCode" PropertyName="TagExitCode" />
+        </Exec>
+
+        <Error
+            Condition="'$(TagExitCode)' != '0'"
+            Text="Publish only works on tagged commits. The current Git HEAD is not on a tagged commit." />
+    </Target>
+
+    <!--
+    Usage:
+        Update the CHANGELOG.
+        Create a git tag on commit.
+        Build & test the project.
+        Set TCLI_AUTH_TOKEN environment variable.
+        Run:
+            > dotnet build -c Release -v detailed -target:PublishThunderstore
+    -->
+    <Target Name="PublishThunderstore" DependsOnTargets="PackThunderstore">
+        <Exec Command="dotnet tool restore" />
+        <Exec Command="dotnet tcli publish --config-path &quot;$(ProjectDir)thunderstore.toml&quot; --file &quot;$(ZipBundlePath)&quot;" />
+    </Target>
+
 </Project>

@@ -5,8 +5,9 @@ namespace EclipseOnly.Patches;
 [HarmonyPatch(typeof(StartOfRound))]
 public class StartOfRoundPatch
 {
-    [HarmonyPrefix, HarmonyPatch(nameof(StartOfRound.SetPlanetsWeather))]
-    public static bool MakePlanetsEclipsed(SelectableLevel[] ___levels)
+    [HarmonyPatch(nameof(StartOfRound.SetPlanetsWeather))]
+    [HarmonyPrefix]
+    public static bool SetPlanetsWeatherPrefix(SelectableLevel[] ___levels)
     {
         foreach (SelectableLevel level in ___levels)
         {

@@ -12,9 +12,10 @@ namespace EclipseOnly
 
         private void Awake() {
             Logger = base.Logger;
-            Logger.LogInfo("Eclipse Only has awoken!");
 
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), MyPluginInfo.PLUGIN_GUID);
+
+            Logger.LogInfo($"{MyPluginInfo.PLUGIN_GUID} v{MyPluginInfo.PLUGIN_VERSION} has loaded!");
         }
     }
 }

@@ -4,17 +4,13 @@ using HarmonyLib;
 
 namespace EclipseOnly
 {
-    [BepInPlugin(ModGUID, ModName, ModVersion)]
+    [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
     public class EclipseOnlyBase : BaseUnityPlugin
     {
-        public const string ModGUID = "stormytuna.EclipseOnly";
-        public const string ModName = "EclipseOnly";
-        public const string ModVersion = "1.0.0";
-
-        public static ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource(ModGUID);
+        public static ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource(MyPluginInfo.PLUGIN_GUID);
         public static EclipseOnlyBase Instance;
 
-        private readonly Harmony harmony = new Harmony(ModGUID);
+        private readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
 
         private void Awake() {
             if (Instance is null) {

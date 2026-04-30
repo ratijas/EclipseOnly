@@ -91,4 +91,40 @@
         />
     </Target>
 
+    <!--
+        thunderstore.toml does not support per-$(Configuration),
+        so let's stick to MSBuild for zip package generation,
+        and generate manifest with version on the fly.
+    -->
+    <Target Name="PackThunderstore" DependsOnTargets="PostBuildEvent;SetPluginVersion;AddManifestFile" AfterTargets="Build">
+        <PropertyGroup>
+            <ManifestGeneratedFilePath>$(IntermediateOutputPath)manifest.json</ManifestGeneratedFilePath>
+            <DistDir>$(TargetDir)$(Author)-$(Product)\</DistDir>
+            <ZipBundlePath>$(TargetDir)$(Author)-$(Product)-$(MinVerVersion).zip</ZipBundlePath>
+        </PropertyGroup>
+
+        <ItemGroup>
+            <PackagedResources Include="$(SolutionDir)README.md" />
+            <PackagedResources Include="$(SolutionDir)CHANGELOG.md" />
+            <PackagedResources Include="$(SolutionDir)icon.png" />
+            <PackagedResources Include="$(IntermediateOutputPath)manifest.json" />
+            <PackagedResources Include="$(TargetDir)$(AssemblyName).dll" />
+        </ItemGroup>
+
+        <RemoveDir Directories="$(DistDir)" />
+        <Copy
+            SourceFiles="@(PackagedResources)"
+            DestinationFolder="$(DistDir)"
+        />
+        <ZipDirectory
+            SourceDirectory="$(DistDir)"
+            DestinationFile="$(ZipBundlePath)"
+            Overwrite="true"
+        />
+        <Copy
+            SourceFiles="$(ZipBundlePath)"
+            DestinationFolder="$(SolutionDir)artifacts\thunderstore\$(ArtifactsPivots)"
+        />
+    </Target>
+
 </Project>

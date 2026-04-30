@@ -1,4 +1,5 @@
-﻿using BepInEx;
+﻿using System.Reflection;
+using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
 
@@ -9,13 +10,11 @@ namespace EclipseOnly
     {
         public static new ManualLogSource Logger { get; private set; } = null!;
 
-        private readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
-
         private void Awake() {
             Logger = base.Logger;
             Logger.LogInfo("Eclipse Only has awoken!");
 
-            harmony.PatchAll();
+            Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), MyPluginInfo.PLUGIN_GUID);
         }
     }
 }

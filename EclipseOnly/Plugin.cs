@@ -8,15 +8,10 @@ namespace EclipseOnly
     public class EclipseOnlyBase : BaseUnityPlugin
     {
         public static ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource(MyPluginInfo.PLUGIN_GUID);
-        public static EclipseOnlyBase Instance;
 
         private readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
 
         private void Awake() {
-            if (Instance is null) {
-                Instance = this;
-            }
-
             Log.LogInfo("Eclipse Only has awoken!");
 
             harmony.PatchAll();

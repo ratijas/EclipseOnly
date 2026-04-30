@@ -6,8 +6,10 @@ namespace EclipseOnly.Patches;
 public class StartOfRoundPatch
 {
     [HarmonyPrefix, HarmonyPatch(nameof(StartOfRound.SetPlanetsWeather))]
-    public static bool MakePlanetsEclipsed(SelectableLevel[] ___levels) {
-        foreach (SelectableLevel level in ___levels) {
+    public static bool MakePlanetsEclipsed(SelectableLevel[] ___levels)
+    {
+        foreach (SelectableLevel level in ___levels)
+        {
             level.currentWeather = LevelWeatherType.Eclipsed;
         }
 

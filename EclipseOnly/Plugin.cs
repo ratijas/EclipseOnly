@@ -10,7 +10,8 @@ public class EclipseOnlyBase : BaseUnityPlugin
 {
     public static new ManualLogSource Logger { get; private set; } = null!;
 
-    private void Awake() {
+    private void Awake()
+    {
         Logger = base.Logger;
 
         Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), MyPluginInfo.PLUGIN_GUID);
